@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Playfair+Display+SC:wght@400;700;900&family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  --ink: #120d07;
+  --paper: #e8dfc8;
+  --paper-dark: #ddd3b8;
+  --paper-mid: #e2d9c2;
+  --paper-light: #ede5d0;
+  --accent: #7a1515;
+  --accent-gold: #8a6a1a;
+  --rule: #1e160a;
+  --muted: #4a3c28;
+  --faint: #8a7a60;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: 'Libre Baskerville', Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+}
+
+.section-label {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.masthead-title {
+  font-family: 'Playfair Display SC', Georgia, serif;
+  color: var(--ink);
+  line-height: 0.92;
+  letter-spacing: -3px;
+  font-weight: 900;
+}
+
+.masthead-rule { height: 1px; background: var(--rule); margin: 0; }
+.masthead-rule.thick { height: 4px; }
+
+.nav-item {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px 16px;
+  transition: all 0.12s;
+  border-right: 1px solid rgba(30,22,10,0.2);
+  white-space: nowrap;
+}
+.nav-item:hover { background: var(--ink); color: var(--paper); }
+.nav-item.active { background: var(--ink); color: var(--paper); font-weight: 700; }
+
+.search-input {
+  font-family: 'IM Fell English', serif;
+  font-size: 0.95rem;
+  font-style: italic;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  outline: none;
+  border-radius: 0;
+  transition: all 0.15s;
+}
+.search-input::placeholder { color: var(--faint); }
+.search-input:focus { border-color: var(--accent); background: #f5ede0; }
+
+.search-btn {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'Libre Baskerville', serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s;
+  font-weight: 700;
+}
+.search-btn:hover { background: var(--accent); }
+
+.autocomplete-drop {
+  position: absolute; top: 100%; left: 0; right: 0;
+  background: var(--paper); border: 1px solid var(--rule); border-top: none;
+  z-index: 40; max-height: 220px; overflow-y: auto;
+  box-shadow: 4px 6px 0 rgba(18,13,7,0.15);
+}
+.autocomplete-item {
+  padding: 9px 14px;
+  font-family: 'IM Fell English', serif; font-style: italic; font-size: 0.875rem;
+  color: var(--ink); border-bottom: 1px solid var(--paper-dark);
+  cursor: pointer; display: flex; align-items: center; gap: 8px; transition: background 0.1s;
+}
+.autocomplete-item:hover { background: var(--paper-dark); }
+.autocomplete-item::before { content: '\2197'; color: var(--accent); font-size: 0.7rem; font-style: normal; }
+
+.job-card {
+  border-bottom: 1px solid rgba(30,22,10,0.22);
+  transition: background 0.15s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.job-card::after {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: var(--accent);
+  transform: scaleY(0); transition: transform 0.2s ease; transform-origin: top;
+}
+.job-card:hover { background: rgba(18,13,7,0.04); }
+.job-card:hover::after { transform: scaleY(1); }
+
+.deck {
+  font-family: 'IM Fell English', serif;
+  font-style: italic; font-size: 0.95rem; line-height: 1.55; color: var(--muted);
+}
+.body-text {
+  font-family: 'IM Fell English', serif;
+  font-size: 0.875rem; line-height: 1.8; color: var(--ink);
+}
+
+.pull-quote {
+  font-family: 'Playfair Display', serif;
+  font-style: italic; font-size: 1.15rem; color: var(--accent);
+  text-align: center; padding: 16px 32px; margin: 0; position: relative;
+}
+.pull-quote::before, .pull-quote::after {
+  content: ''; display: block; height: 1px;
+  background: linear-gradient(to right, transparent, var(--accent), transparent);
+  margin: 8px 0;
+}
+
+.filter-btn {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase;
+  border: 1px solid var(--rule); background: transparent; color: var(--muted);
+  cursor: pointer; padding: 4px 10px; transition: all 0.12s;
+}
+.filter-btn:hover, .filter-btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+@keyframes shimmer {
+  0% { background-position: -600px 0; }
+  100% { background-position: 600px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--paper-dark) 25%, var(--paper-mid) 50%, var(--paper-dark) 75%);
+  background-size: 600px 100%; animation: shimmer 1.5s infinite linear;
+}
+
+.load-more-btn {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+  border: 1px solid var(--rule); background: transparent; color: var(--ink);
+  cursor: pointer; padding: 11px 36px; transition: all 0.15s; font-weight: 700;
+}
+.load-more-btn:hover { background: var(--ink); color: var(--paper); }
+.load-more-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(18,13,7,0.72);
+  z-index: 50; display: flex; align-items: center; justify-content: center;
+  padding: 1.5rem; backdrop-filter: blur(3px);
+}
+.modal-paper {
+  background: var(--paper); border: 2px solid var(--rule);
+  max-width: 700px; width: 100%; max-height: 90vh; overflow-y: auto;
+  box-shadow: 10px 10px 0 rgba(18,13,7,0.22), 18px 18px 0 rgba(18,13,7,0.1);
+}
+.modal-paper::-webkit-scrollbar { width: 5px; }
+.modal-paper::-webkit-scrollbar-track { background: var(--paper-dark); }
+.modal-paper::-webkit-scrollbar-thumb { background: var(--muted); }
+
+@media (min-width: 768px) {
+  .newspaper-grid-2 { display: grid; grid-template-columns: 1fr 1fr; }
+  .newspaper-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+}
